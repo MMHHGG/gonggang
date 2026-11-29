@@ -1,0 +1,194 @@
+/* =========================================================
+   공강 뭐하지? 디자인
+   색상은 맨 위 :root 에서 한 번에 바꿀 수 있어요.
+   ========================================================= */
+:root {
+  --accent: #2F5BFF;       /* 포인트 파랑 */
+  --accent-soft: #E8EEFF;  /* 선택된 버튼 배경 */
+  --bg: #F4F7FB;           /* 페이지 배경 */
+  --surface: #FFFFFF;      /* 카드, 버튼 배경 */
+  --text: #14213D;         /* 기본 글자 */
+  --muted: #44506A;        /* 보조 글자 */
+  --line: #D5DDEB;         /* 테두리 */
+  --sun: #FFB547;          /* 노란 포인트 */
+  --radius: 20px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+button { font-family: inherit; color: inherit; }
+
+/* ---------- 헤더 ---------- */
+.header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.header-inner {
+  max-width: 1200px; margin: 0 auto; padding: 16px 40px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  border: none; background: none; padding: 4px 0; cursor: pointer;
+  font-size: 20px; font-weight: 800;
+}
+.steps { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 20px; font-size: 15px; }
+.steps li { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.steps li.current { color: var(--text); font-weight: 700; }
+.steps .dot {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #E3EAFB; font-size: 14px; font-weight: 700;
+}
+.steps li.current .dot { background: var(--accent); color: #fff; }
+.steps li.done .dot { background: var(--accent-soft); color: var(--accent); }
+
+/* ---------- 화면 전환: active 가 붙은 화면 하나만 보여요 ---------- */
+.main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 56px 40px; display: flex; }
+.screen { display: none; flex: 1; flex-direction: column; gap: 40px; }
+.screen.active { display: flex; animation: fade-in 0.35s ease; }
+.screen-center { align-items: center; justify-content: center; text-align: center; gap: 20px; }
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- 버튼 ---------- */
+.btn {
+  height: 60px; min-width: 160px; padding: 0 28px;
+  border-radius: 18px; font-size: 18px; font-weight: 700; cursor: pointer;
+  transition: transform 0.1s, opacity 0.2s;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { border: none; background: var(--accent); color: #fff; }
+.btn-secondary { border: 2px solid var(--line); background: var(--surface); }
+.btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+.btn:focus-visible, .option:focus-visible, .logo:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+
+/* ---------- 시작 화면 ---------- */
+.hero { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; }
+.hero-text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 22px; }
+.hero-title { margin: 0; font-size: 64px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.hero-desc { margin: 0; font-size: 20px; line-height: 1.7; color: var(--muted); }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.btn-start { width: 260px; height: 68px; font-size: 24px; border-radius: 20px; }
+.hint { color: var(--muted); }
+.hero-clock { flex: 0 1 320px; width: 320px; max-width: 100%; height: auto; margin: 0 auto; }
+
+.guide { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px; }
+.guide li {
+  flex: 1 1 240px; background: var(--surface); border-radius: var(--radius);
+  padding: 22px 26px; display: flex; align-items: center; gap: 16px;
+}
+.guide div { display: flex; flex-direction: column; gap: 2px; }
+.guide span:not(.guide-num) { font-size: 15px; color: var(--muted); }
+.guide-num {
+  flex-shrink: 0; width: 44px; height: 44px; border-radius: 14px; background: var(--accent-soft);
+  display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px;
+}
+
+/* ---------- 선택 화면 ---------- */
+.choose { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+.choose-text { flex: 1 1 280px; display: flex; flex-direction: column; gap: 14px; }
+.step-label { font-size: 15px; font-weight: 700; color: var(--muted); }
+.choose-title { margin: 0; font-size: 42px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+.choose-desc { margin: 0; font-size: 18px; line-height: 1.7; color: var(--muted); }
+
+.options { flex: 2 1 540px; display: flex; flex-wrap: wrap; gap: 14px; }
+.option {
+  flex: 1 1 200px; height: 92px; padding: 0 16px;
+  border: 2px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  font-size: 19px; font-weight: 500; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.option:hover { border-color: #9DB1F5; }
+.option.selected { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.option .check { display: none; color: var(--accent); }
+.option.selected .check { display: inline; }
+.options-large .option { flex-basis: 240px; height: 128px; font-size: 26px; }
+
+.nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin-top: auto; }
+
+/* ---------- 추천 중 화면 ---------- */
+.spinner {
+  width: 120px; height: 120px; border-radius: 50%;
+  border: 14px solid var(--line); border-top-color: var(--accent);
+  animation: spin 0.9s linear infinite;
+  margin-bottom: 16px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-title { margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -0.02em; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.screen-center .chips { justify-content: center; margin-top: 12px; }
+.chip {
+  padding: 8px 16px; border-radius: 999px; background: var(--surface);
+  border: 2px solid var(--line); font-size: 15px; font-weight: 500;
+}
+
+/* ---------- 결과 화면 ---------- */
+.result-head { display: flex; flex-direction: column; gap: 14px; }
+.cards { display: flex; flex-wrap: wrap; gap: 20px; }
+.card {
+  flex: 1 1 320px; background: var(--surface); border: 2px solid var(--line);
+  border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px;
+  animation: fade-in 0.4s ease both;
+}
+.card:first-child { border-color: var(--accent); }
+.card:nth-child(2) { animation-delay: 0.12s; }
+.badge {
+  align-self: flex-start; padding: 5px 14px; border-radius: 999px;
+  background: #E3EAFB; font-size: 14px; font-weight: 700;
+}
+.card:first-child .badge { background: #FFE3B0; }
+.card-text { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.45; }
+
+/* ---------- 완료 이모지 효과 ---------- */
+.emoji-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.emoji {
+  position: absolute; bottom: -60px;
+  font-size: 40px;
+  animation: float-up 2.2s ease-out forwards;
+}
+@keyframes float-up {
+  0%   { transform: translateY(0) scale(0.6); opacity: 0; }
+  15%  { opacity: 1; }
+  100% { transform: translateY(-80vh) scale(1.2); opacity: 0; }
+}
+
+/* ---------- 좁은 화면(휴대폰) ---------- */
+@media (max-width: 640px) {
+  .header-inner { padding: 14px 16px; }
+  .steps { gap: 12px; font-size: 13px; }
+  .steps .label { display: none; }          /* 휴대폰에선 단계 숫자만 */
+  .main { padding: 28px 16px; }
+  .screen { gap: 28px; }
+  .hero-title { font-size: 44px; }
+  .hero-desc { font-size: 17px; }
+  .hero-desc br { display: none; }
+  .btn-start { width: 100%; }
+  .hero-clock { width: 200px; }
+  .choose { gap: 24px; }
+  .choose-title { font-size: 30px; }
+  .options { flex-basis: 100%; gap: 10px; }
+  .option { flex-basis: calc(50% - 5px); height: 72px; font-size: 17px; }
+  .options-large .option { flex-basis: calc(50% - 5px); height: 100px; font-size: 21px; }
+  .nav .btn { flex: 1; min-width: 0; }
+  .loading-title { font-size: 24px; }
+  .card { padding: 22px; }
+  .card-text { font-size: 20px; }
+}
+
+/* 움직임 줄이기 설정을 켠 사용자에겐 애니메이션을 끄기 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}

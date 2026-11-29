@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>공강 뭐하지?</title>
+  <!-- 글꼴: Noto Sans KR (구글 폰트) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== 상단 헤더: 로고 + 진행 단계 ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <button class="logo" type="button" id="logo-btn">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" fill="#E3EAFB"/>
+          <circle cx="16" cy="16" r="10" fill="none" stroke="#2F5BFF" stroke-width="4" stroke-dasharray="36 63" stroke-linecap="round" transform="rotate(-90 16 16)"/>
+          <circle cx="16" cy="16" r="3" fill="#FFB547"/>
+        </svg>
+        공강 뭐하지?
+      </button>
+      <!-- 선택 화면에서만 보이는 진행 단계 표시 (내용은 app.js가 채워요) -->
+      <ol class="steps" id="steps" hidden></ol>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ===== 화면 1: 시작 ===== -->
+    <section class="screen active" id="screen-start">
+      <div class="hero">
+        <div class="hero-text">
+          <h1 class="hero-title">공강 뭐하지?</h1>
+          <p class="hero-desc">지금 있는 위치, 하고 싶은 일, 남은 시간만 고르면<br>공강 시간에 딱 맞는 활동을 골라드려요.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-start" type="button" id="start-btn">시작</button>
+            <span class="hint">3단계로 끝나요</span>
+          </div>
+        </div>
+        <svg class="hero-clock" viewBox="0 0 220 220" role="img" aria-label="시계 그림">
+          <circle cx="110" cy="110" r="100" fill="#E3EAFB"/>
+          <circle cx="110" cy="110" r="78" fill="none" stroke="#FFFFFF" stroke-width="22"/>
+          <circle cx="110" cy="110" r="78" fill="none" stroke="#2F5BFF" stroke-width="22" stroke-linecap="round" stroke-dasharray="270 490" transform="rotate(-90 110 110)"/>
+          <line x1="110" y1="110" x2="110" y2="70" stroke="#14213D" stroke-width="7" stroke-linecap="round"/>
+          <line x1="110" y1="110" x2="136" y2="124" stroke="#14213D" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="110" cy="110" r="9" fill="#FFB547"/>
+        </svg>
+      </div>
+      <ol class="guide">
+        <li><span class="guide-num">1</span><div><strong>위치 고르기</strong><span>지금 있는 건물을 선택해요</span></div></li>
+        <li><span class="guide-num">2</span><div><strong>목적 고르기</strong><span>하고 싶은 일을 선택해요</span></div></li>
+        <li><span class="guide-num">3</span><div><strong>시간 고르기</strong><span>남은 공강 시간을 선택해요</span></div></li>
+      </ol>
+    </section>
+
+    <!-- ===== 화면 2: 위치 선택 ===== -->
+    <section class="screen" id="screen-location">
+      <div class="choose">
+        <div class="choose-text">
+          <span class="step-label">STEP 1 / 3</span>
+          <h2 class="choose-title">지금 어디에<br>계세요?</h2>
+          <p class="choose-desc">가장 가까운 건물을 하나 골라주세요.</p>
+        </div>
+        <!-- 버튼은 data.js의 LOCATIONS 목록으로 app.js가 만들어요 -->
+        <div class="options" id="options-location"></div>
+      </div>
+      <div class="nav">
+        <button class="btn btn-secondary" type="button" data-prev>이전</button>
+        <button class="btn btn-primary" type="button" data-next="location" disabled>다음</button>
+      </div>
+    </section>
+
+    <!-- ===== 화면 3: 목적 선택 ===== -->
+    <section class="screen" id="screen-purpose">
+      <div class="choose">
+        <div class="choose-text">
+          <span class="step-label">STEP 2 / 3</span>
+          <h2 class="choose-title">무엇을 하고<br>싶으세요?</h2>
+          <p class="choose-desc">공강 시간에 가장 하고 싶은 것을 하나 골라주세요.</p>
+        </div>
+        <div class="options" id="options-purpose"></div>
+      </div>
+      <div class="nav">
+        <button class="btn btn-secondary" type="button" data-prev>이전</button>
+        <button class="btn btn-primary" type="button" data-next="purpose" disabled>다음</button>
+      </div>
+    </section>
+
+    <!-- ===== 화면 4: 시간 선택 ===== -->
+    <section class="screen" id="screen-time">
+      <div class="choose">
+        <div class="choose-text">
+          <span class="step-label">STEP 3 / 3</span>
+          <h2 class="choose-title">공강이 얼마나<br>남았나요?</h2>
+          <p class="choose-desc">다음 수업까지 남은 시간을 골라주세요.</p>
+        </div>
+        <div class="options options-large" id="options-time"></div>
+      </div>
+      <div class="nav">
+        <button class="btn btn-secondary" type="button" data-prev>이전</button>
+        <button class="btn btn-primary" type="button" data-next="time" disabled>추천받기</button>
+      </div>
+    </section>
+
+    <!-- ===== 화면 5: 추천 중 ===== -->
+    <section class="screen screen-center" id="screen-loading">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2 class="loading-title">사용자에게 최적의 활동 추천 중......</h2>
+      <p class="choose-desc">선택하신 조건에 맞는 활동을 찾고 있어요</p>
+      <div class="chips" id="loading-chips"></div>
+    </section>
+
+    <!-- ===== 화면 6: 추천 결과 ===== -->
+    <section class="screen" id="screen-result">
+      <div class="result-head">
+        <h2 class="choose-title">딱 맞는 활동을 찾았어요</h2>
+        <div class="chips" id="result-chips"></div>
+      </div>
+      <!-- 추천 카드는 app.js가 만들어요 -->
+      <div class="cards" id="result-cards"></div>
+      <div class="nav">
+        <button class="btn btn-secondary" type="button" id="retry-btn">조건 바꾸기</button>
+        <button class="btn btn-primary" type="button" id="home-btn">처음으로</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 완료 이모지가 떠오르는 층 -->
+  <div class="emoji-layer" id="emoji-layer" aria-hidden="true"></div>
+
+  <!-- 순서 중요: 데이터를 먼저 불러온 뒤 기능 코드를 불러와요 -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
