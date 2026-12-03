@@ -40,6 +40,7 @@ button { font-family: inherit; color: inherit; }
   font-size: 20px; font-weight: 800;
 }
 .steps { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 20px; font-size: 15px; }
+.steps[hidden] { display: none; }
 .steps li { display: flex; align-items: center; gap: 8px; color: var(--muted); }
 .steps li.current { color: var(--text); font-weight: 700; }
 .steps .dot {
