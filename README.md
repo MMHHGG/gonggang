@@ -30,9 +30,9 @@
 ### 팀 구성
 | 이름 (GitHub) | 역할 |
 |---|---|
-| [민현규] (@MMHHGG) | 웹사이트 개발, 배포, 저장소 관리, 추천 데이터 작성 |
-| [정성무] (@godmason11) | 추천 문구 검토 및 수정, PR 병합 |
-| [왕찰리] | 웹사이트 디자인 시안 제작 및 검토, 공강 계획표 작성 도움 |
+| 민현규 (@MMHHGG) | 웹사이트 개발, 배포, 저장소 관리, 추천 데이터 작성 |
+| 정성무 (@godmason11) | 추천 문구 검토 및 수정, PR 병합 |
+| 왕찰리 | 웹사이트 디자인 시안 제작 및 검토, 공강 계획표 작성 도움 |
 
 <br>
 
@@ -118,7 +118,7 @@ GitHub Pages (Settings → Pages → `main` 브랜치, `/ (root)`)
 | #5 | `fix/steps-hidden` | 선택 화면이 아닐 때 진행 단계 숨기기 | @MMHHGG | @godmason11 |
 | #6 | `docs/data` | 추천 데이터 원본과 설명 문서 추가 | @MMHHGG | @godmason11 |
 | #7 | `data/review` | "호수공원"을 "안산호수공원"으로 표기 수정 | @godmason11 | @MMHHGG |
-| #9 | `docs/readme` | README 작성 | @MMHHGG | [@godmason11] |
+| #9 | `docs/readme` | README 작성 | @MMHHGG | @MMHHGG |
 
 ### Commit
 | 커밋 | 작성 | 내용 |
